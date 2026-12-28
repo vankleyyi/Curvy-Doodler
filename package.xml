@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
-  <name>curved_surface_drawing</name>
+  <name>curvy_doodler</name>
   <version>0.0.0</version>
   <description>TODO: Package description</description>
   <maintainer email="hsuan-huiyi2028@u.northwestern.edu">Vankley</maintainer>
@@ -13,6 +13,8 @@
   <depend>geometry_msgs</depend>
   <depend>tf2</depend>
   <depend>tf2_ros</depend>
+  <depend>ament_cmake_target_dependencies</depend>
+  <depend>moveit_ros_planning_interface</depend>
 
   <test_depend>ament_lint_auto</test_depend>
   <test_depend>ament_lint_common</test_depend>
