@@ -8,23 +8,27 @@ endif()
 # find dependencies
 find_package(ament_cmake REQUIRED)
 find_package(ament_cmake_target_dependencies REQUIRED)
+
 find_package(rclcpp REQUIRED)
 find_package(geometry_msgs REQUIRED)
 find_package(tf2 REQUIRED)
 find_package(tf2_ros REQUIRED)
 find_package(moveit_ros_planning_interface REQUIRED)
+find_package(shape_msgs REQUIRED)
+find_package(ament_index_cpp REQUIRED)
+find_package(assimp REQUIRED)
 
 # Create C++ executable
 add_executable(draw_node # target
  src/draw_node.cpp # files use for this target
  )
 
-# Link ROS 2 dependencies
-target_link_libraries(draw_node
-  PRIVATE # only this executable can use
-    rclcpp::rclcpp
-    moveit_ros_planning_interface::moveit_ros_planning_interface
-    geometry_msgs::geometry_msgs
+target_link_libraries(draw_node PUBLIC
+  rclcpp::rclcpp
+  ${geometry_msgs_TARGETS}
+  ${shape_msgs_TARGETS}
+  ament_index_cpp::ament_index_cpp
+  assimp::assimp
 )
 
 # Install executable
@@ -34,7 +38,7 @@ install(
 )
 
 install(
-  DIRECTORY launch
+  DIRECTORY launch config meshes
   DESTINATION share/${PROJECT_NAME}
 )
 
